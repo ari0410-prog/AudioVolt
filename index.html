@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioVolt - Interactive Signal Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado Fijo -->
+    <header>
+        <h1>AudioVolt</h1>
+        <p class="subtitle">By: Ariana Ruiz • Future Electrical Engineer</p>
+        
+        <!-- Menú de Pestañas Interactivas -->
+        <nav class="tab-menu">
+            <button class="tab-btn active" onclick="cambiarPestana('lab')">⚡ Laboratorio de Señal</button>
+            <button class="tab-btn" onclick="cambiarPestana('theory')">📚 Ingeniería del Audio</button>
+        </nav>
+    </header>
+
+    <!-- PESTAÑA 1: EL LABORATORIO DE SEÑAL (IMPACTO TOTAL) -->
+    <main id="pes-lab" class="tab-content active">
+        <div class="visualizer-fullscreen">
+            <div class="canvas-container">
+                <canvas id="osciloscopio"></canvas>
+            </div>
+            <div class="controls-overlay">
+                <button id="btn-audio">Conectar Entrada Eléctrica (Micrófono)</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- PESTAÑA 2: INGENIERÍA DEL AUDIO (TEORÍA E IMÁGENES INTERACTIVAS) -->
+    <main id="pes-theory" class="tab-content">
+        <div class="theory-container">
+            
+            <!-- Bloque Físico -->
+            <section class="theory-card wide">
+                <h2>Ondas de Voltaje y Sonido</h2>
+                <p>El sonido de tu guitarra es una onda mecánica que el micrófono digitaliza, midiendo su <strong>Amplitud (Voltios)</strong> para el volumen y su <strong>Frecuencia (Hertz)</strong> para el tono musical.</p>
+            </section>
+
+            <!-- Bloque Interactivo de la Guitarra -->
+            <section class="guitar-lab-section">
+                <h2>Anatomía Eléctrica Interactiva</h2>
+                <p>Haz clic en los diferentes componentes para analizar cómo se aplica la física y la ingeniería eléctrica en el instrumento.</p>
+                
+                <div class="interactive-showcase">
+                    <!-- Representación Gráfica del Cuerpo de la Guitarra -->
+                    <div id="canvas-3d-container" style="width: 100%; height: 320px; border-radius: 20px; overflow: hidden;"></div>
+                    <!-- Panel de Información Dinámica -->
+                    <div class="info-display-panel">
+                        <div id="info-default" class="info-box active">
+                            <h3>Explorador de Circuitos</h3>
+                            <p>Selecciona un nodo eléctrico en el cuerpo de la guitarra para desplegar los principios físicos asociados.</p>
+                        </div>
+                        
+                        <div id="info-pickups" class="info-box">
+                            <h3>Pastillas (Pickups) • Ley de Faraday</h3>
+                            <p>Son bobinas de alambre de cobre envueltas alrededor de imanes. Cuando las cuerdas metálicas vibran, alteran el campo magnético e <strong>inducen una corriente eléctrica variable (miliVoltios)</strong>. Es física pura en acción.</p>
+                        </div>
+
+                        <div id="info-pots" class="info-box">
+                            <h3>Potenciómetros (Pots) • Resistencia</h3>
+                            <p>Actúan como resistencias variables o reóstatos. Al girar la perilla, modificas la oposición al paso de la corriente eléctrica, regulando la cantidad de voltaje que se envía hacia la salida (control de volumen y tono).</p>
+                        </div>
+
+                        <div id="info-jack" class="info-box">
+                            <h3>Jack de Salida • Transmisión de Señal</h3>
+                            <p>El punto de conexión final. Envía la señal de corriente alterna inducida a través de un cable blindado hacia el amplificador o interfaz, manteniendo la integridad de la señal y evitando ruidos electromagnéticos externos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
