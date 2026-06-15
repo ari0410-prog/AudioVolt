@@ -3,78 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AudioVolt - Interactive Signal Lab</title>
+    <title>AudioVolt - Minimal Synth</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>AudioVolt</h1>
-        <p class="subtitle">By: Ariana Ruiz • Future Electrical Engineer</p>
+    <div class="canvas-wrapper">
+        <canvas id="osciloscopio"></canvas>
         
-        <nav class="tab-menu">
-            <button class="tab-btn active" onclick="cambiarPestana('lab')">⚡ Laboratorio de Señal</button>
-            <button class="tab-btn" onclick="cambiarPestana('theory')">📚 Ingeniería del Audio</button>
-        </nav>
-    </header>
-
-    <main id="pes-lab" class="tab-content active">
-        <div class="visualizer-fullscreen">
-            <div class="canvas-container">
-                <canvas id="osciloscopio"></canvas>
+        <div class="hud-container">
+            <div class="brand">
+                <h1>AudioVolt</h1>
+                <span id="nota-text">--</span>
             </div>
-            <div class="controls-overlay">
-                <button id="btn-audio">Conectar Entrada Eléctrica (Micrófono)</button>
-            </div>
-        </div>
-    </main>
-
-    <main id="pes-theory" class="tab-content">
-        <div class="theory-container">
             
-            <section class="theory-card wide">
-                <h2>Ondas de Voltaje y Sonido</h2>
-                <p>El sonido de tu guitarra es una onda mecánica que el micrófono digitaliza, midiendo su <strong>Amplitud (Voltios)</strong> para el volumen y su <strong>Frecuencia (Hertz)</strong> para el tono musical.</p>
-            </section>
-
-            <section class="guitar-lab-section">
-                <h2>Anatomía Eléctrica Interactiva</h2>
-                <p>Haz clic en los diferentes componentes para analizar cómo se aplica la física y la ingeniería eléctrica en el instrumento.</p>
-                
-                <div class="interactive-showcase">
-                    <div class="guitar-body-graphic">
-                        <div class="guitar-shape">
-                            <div class="component-node" onclick="mostrarInfo('pickups')">⚡ Pickups</div>
-                            <div class="component-node" onclick="mostrarInfo('pots')">🎛️ Pots</div>
-                            <div class="component-node" onclick="mostrarInfo('jack')">🔌 Jack</div>
-                        </div>
-                    </div>
-
-                    <div class="info-display-panel">
-                        <div id="info-default" class="info-box active">
-                            <h3>Explorador de Circuitos</h3>
-                            <p>Selecciona un nodo eléctrico en el cuerpo de la guitarra para desplegar los principios físicos asociados.</p>
-                        </div>
-                        
-                        <div id="info-pickups" class="info-box">
-                            <h3>Pastillas (Pickups) • Ley de Faraday</h3>
-                            <p>Son bobinas de alambre de cobre envueltas alrededor de imanes. Cuando las cuerdas metálicas vibran, alteran el campo magnético e <strong>inducen una corriente eléctrica variable (miliVoltios)</strong>. Es física pura en acción.</p>
-                        </div>
-
-                        <div id="info-pots" class="info-box">
-                            <h3>Potenciómetros (Pots) • Resistencia</h3>
-                            <p>Actúan como resistencias variables o reóstatos. Al girar la perilla, modificas la oposición al paso de la corriente eléctrica, regulando la cantidad de voltaje que se envía hacia la salida (control de volumen y tono).</p>
-                        </div>
-
-                        <div id="info-jack" class="info-box">
-                            <h3>Jack de Salida • Transmisión de Signal</h3>
-                            <p>El punto de conexión final. Envía la señal de corriente alterna inducida a través de un cable blindado hacia el amplificador o interfaz, manteniendo la integridad de la señal y evitando ruidos electromagnéticos externos.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <div class="stats">
+                <span id="freq-text">0.00 Hz</span>
+            </div>
         </div>
-    </main>
+
+        <div id="instruccion">Touch & Drag</div>
+    </div>
+
+    <div class="floating-panel">
+        <div class="wave-modes">
+            <button class="wave-btn active" data-wave="sine">Sine</button>
+            <button class="wave-btn" data-wave="square">Square</button>
+            <button class="wave-btn" data-wave="sawtooth">Saw</button>
+            <button class="wave-btn" data-wave="triangle">Tri</button>
+        </div>
+
+        <div class="controls-row">
+            <button id="btn-quantize" class="action-btn">🎹 Scale Lock</button>
+            <button id="btn-view" class="action-btn">📊 FFT Mode</button>
+        </div>
+
+        <div class="sliders-stack">
+            <div class="sld-group">
+                <label>Filter: <span id="val-filter">20kHz</span></label>
+                <input type="range" id="slider-filter" min="200" max="20000" value="20000">
+            </div>
+            <div class="sld-group">
+                <label>Echo: <span id="val-delay">0.0s</span></label>
+                <input type="range" id="slider-delay" min="0" max="1" step="0.05" value="0">
+            </div>
+            <div class="sld-group">
+                <label>Vibe: <span id="val-lfo">0Hz</span></label>
+                <input type="range" id="slider-lfo" min="0" max="10" step="0.5" value="0">
+            </div>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>

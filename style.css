@@ -2,245 +2,171 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-}
-
-:root {
-    --bg-dark: #06070d;
-    --bg-panel: #0d0f1a;
-    --neon-cyan: #00f2fe;
-    --neon-purple: #9d4edd;
-    --neon-pink: #f43f5e;
+    font-family: system-ui, -apple-system, sans-serif;
 }
 
 body {
-    background-color: var(--bg-dark);
-    color: #e2e8f0;
+    background-color: #030305;
+    color: #fff;
     min-height: 100vh;
-    overflow-x: hidden;
-}
-
-header {
-    text-align: center;
-    padding: 20px 20px 10px;
-    background: linear-gradient(to bottom, #0a0c16, transparent);
-}
-
-header h1 {
-    font-size: 2.2rem;
-    background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
-    
-    /* Recorte de fondo para compatibilidad total */
-    background-clip: text;
-    -webkit-background-clip: text;
-    
-    /* Relleno transparente para mostrar el neón */
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    
-    letter-spacing: 3px;
-}
-
-header .subtitle {
-    color: #a78bfa;
-    font-size: 0.9rem;
-    margin-top: 4px;
-}
-
-/* Menú de Navegación de Pestañas */
-.tab-menu {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.tab-btn {
-    background: #131625;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
-    padding: 10px 20px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s;
-}
-
-.tab-btn.active {
-    background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
-    color: #06070d;
-    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
-    border-color: transparent;
-}
-
-/* Control de visibilidad de pestañas */
-.tab-content {
-    display: none;
-    animation: fadeIn 0.5s ease;
-}
-
-.tab-content.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.99); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* PESTAÑA 1: OSCILOSCOPIO GIGANTE */
-.visualizer-fullscreen {
-    max-width: 1100px;
-    margin: 20px auto;
-    padding: 0 20px;
-}
-
-.canvas-container {
-    background-color: #020306;
-    background-image: 
-        linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-position: center;
-    border: 2px solid #1a1d36;
-    border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 30px rgba(0,0,0,0.9);
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
 }
 
 canvas {
     width: 100%;
-    height: 450px;
+    height: 100%;
     display: block;
 }
 
-.controls-overlay {
-    margin-top: 20px;
-    text-align: center;
-}
-
-#btn-audio {
-    padding: 16px 40px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--neon-cyan), #0077ff);
-    color: #06070d;
-    border: none;
-    border-radius: 14px;
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(0, 242, 254, 0.3);
-    transition: all 0.3s;
-}
-
-#btn-audio:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(0, 242, 254, 0.6);
-}
-
-/* PESTAÑA 2: INTERFAZ DE TEORÍA Y CUERPO DE LA GUITARRA */
-.theory-container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 20px;
-}
-
-.theory-card {
-    background: var(--bg-panel);
-    padding: 25px;
-    border-radius: 16px;
-    margin-bottom: 25px;
-    border: 1px solid rgba(255, 255, 255, 0.02);
-}
-
-.theory-card h2, .guitar-lab-section h2 {
-    color: var(--neon-cyan);
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-}
-
-.interactive-showcase {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin-top: 25px;
-}
-
-/* Gráfico Interactivo de la Guitarra */
-.guitar-body-graphic {
-    flex: 1;
-    min-width: 300px;
-    background: #090b14;
-    border: 2px dashed #1a1d36;
-    height: 320px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-.guitar-shape {
-    width: 180px;
-    height: 240px;
-    background: linear-gradient(135deg, #1e1233 0%, #0d0614 100%);
-    border-radius: 50% 50% 40% 40% / 40% 40% 60% 60%;
-    position: relative;
-    border: 2px solid rgba(157, 78, 221, 0.3);
-    box-shadow: 0 0 20px rgba(157, 78, 221, 0.1);
-}
-
-/* Nodos eléctricos en la guitarra */
-.component-node {
+.hud-container {
     position: absolute;
-    background: #13172d;
-    border: 2px solid var(--neon-cyan);
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    cursor: pointer;
-    color: var(--neon-cyan);
-    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
-    transition: all 0.3s;
-}
-
-.component-node:hover {
-    background: var(--neon-cyan);
-    color: #06070d;
-    box-shadow: 0 0 20px var(--neon-cyan);
-    transform: scale(1.1);
-}
-
-/* Posiciones de los componentes en el cuerpo */
-.component-node:nth-child(1) { top: 60px; left: 45px; border-color: var(--neon-cyan); }
-.component-node:nth-child(2) { bottom: 60px; left: 35px; border-color: var(--neon-purple); color: var(--neon-purple); }
-.component-node:nth-child(3) { bottom: 30px; right: -20px; border-color: var(--neon-pink); color: var(--neon-pink); }
-
-/* Panel de Mensajes Dinámicos */
-.info-display-panel {
-    flex: 1;
-    min-width: 300px;
-    background: var(--bg-panel);
-    border-radius: 20px;
-    padding: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.02);
+    top: 40px;
+    left: 40px;
+    pointer-events: none;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 5px;
 }
 
-.info-box {
-    display: none;
+.brand h1 {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.4;
 }
 
-.info-box.active {
-    display: block;
-    animation: fadeIn 0.4s ease;
+#nota-text {
+    font-size: 5rem;
+    font-weight: 900;
+    font-family: monospace;
+    line-height: 1;
+    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    -webkit-background-clip: text;
+    background-clip: text; /* <- AGREGA ESTA LÍNEA AQUÍ */
+    -webkit-text-fill-color: transparent;
 }
 
-.info-box h3 {
-    font-size: 1.3rem;
+#freq-text {
+    font-size: 1.1rem;
+    font-family: monospace;
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+#instruccion {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.2;
+}
+
+.floating-panel {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 280px;
+    background: rgba(10, 10, 15, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.wave-modes {
+    display: flex;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.wave-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 8px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.wave-btn.active {
+    background: rgba(255,255,255,0.1);
     color: #fff;
-    margin-bottom: 12px;
-    border-bottom: 2px solid #1e2440;
-    padding-bottom: 8px;
+}
+
+.controls-row {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.6);
+    padding: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn.active {
+    border-color: #00f2fe;
+    color: #00f2fe;
+}
+
+.sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sld-group label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.sld-group input[type=range] {
+    width: 100%;
+    accent-color: #00f2fe;
+    background: rgba(255,255,255,0.05);
+    height: 4px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .floating-panel {
+        width: calc(100% - 40px);
+        top: auto;
+        bottom: 40px;
+        left: 20px;
+        right: 20px;
+        padding: 15px;
+    }
+    .hud-container { top: 20px; left: 20px; }
+    #nota-text { font-size: 3.5rem; }
 }
