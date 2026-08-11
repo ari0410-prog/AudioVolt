@@ -49,7 +49,7 @@ canvas {
     line-height: 1;
     background: linear-gradient(135deg, #00f2fe, #4facfe);
     -webkit-background-clip: text;
-    background-clip: text; /* <- AGREGA ESTA LÍNEA AQUÍ */
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -115,10 +115,12 @@ canvas {
 .controls-row {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .action-btn {
     flex: 1;
+    min-width: 80px;
     background: rgba(255,255,255,0.03);
     border: 1px solid rgba(255,255,255,0.05);
     color: rgba(255,255,255,0.6);
@@ -131,6 +133,34 @@ canvas {
 }
 
 .action-btn.active {
+    border-color: #00f2fe;
+    color: #00f2fe;
+}
+
+.action-btn.recording {
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+}
+
+.presets-row {
+    display: flex;
+    gap: 10px;
+}
+
+.preset-btn {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.6);
+    padding: 8px 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preset-btn.active {
     border-color: #00f2fe;
     color: #00f2fe;
 }
